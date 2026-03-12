@@ -2,7 +2,7 @@
 # Скрипт для создания пользователей Kubernetes на основе сертификатов
 
 # Проверка статуса Minikube
-echo -n "Minikube статус: "
+echo -e "Minikube статус: "
 MINIKUBE_STATUS=$(minikube status --format='{{.Host}}' 2>/dev/null)
 if [ "$MINIKUBE_STATUS" = "Running" ]; then
     echo "Running"
@@ -15,6 +15,13 @@ mkdir -p ./certs || {
     echo "Не удалось создать директорию ./certs"
     exit 1
 }
+
+echo -e "\nСоздание namespace-ов"
+kubectl get namespace development
+kubectl get namespace testing
+
+echo -e "\nТекущие namespace:"
+kubectl get namespaces | grep -E "development|testing|default"
 
 create_user() {
   USERNAME=$1

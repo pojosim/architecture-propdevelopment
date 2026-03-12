@@ -1,7 +1,8 @@
 apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRoleBinding
+kind: RoleBinding
 metadata:
   name: dev-dima-binding
+  namespace: development
 subjects:
   - kind: User
     name: dev-dima
@@ -12,9 +13,24 @@ roleRef:
   apiGroup: rbac.authorization.k8s.io
 ---
 apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRoleBinding
+kind: RoleBinding
 metadata:
   name: viewer-anna-binding
+  namespace: development
+subjects:
+  - kind: User
+    name: viewer-anna
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: viewer
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: viewer-anna-monitoring-binding
+  namespace: testing
 subjects:
   - kind: User
     name: viewer-anna
